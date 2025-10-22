@@ -1,0 +1,167 @@
+[
+  {
+    "model": "landing.service",
+    "pk": 1,
+    "fields": {
+      "title": "Пусконаладка серверов",
+      "short_description": "Профессиональный запуск и конфигурация серверного оборудования.",
+      "detailed_description": "Полная установка, настройка и тестирование серверных систем (Windows Server, Linux).",
+      "icon_class": "fa-solid fa-server",
+      "slug": "puskonaladka-serverov"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 2,
+    "fields": {
+      "title": "Обслуживание серверов",
+      "short_description": "24/7 мониторинг и поддержка работоспособности ваших серверов.",
+      "detailed_description": "Администрирование, обновление ПО, мониторинг нагрузки и предотвращение сбоев.",
+      "icon_class": "fa-solid fa-arrows-rotate",
+      "slug": "obsluzhivanie-serverov"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 3,
+    "fields": {
+      "title": "Установка и настройка хранилища",
+      "short_description": "Развертывание NAS/SAN систем и организация хранения данных.",
+      "detailed_description": "Проектирование и внедрение централизованных систем хранения данных (NAS, SAN).",
+      "icon_class": "fa-solid fa-database",
+      "slug": "ustanovka-hranilischa"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 4,
+    "fields": {
+      "title": "Настройка бекапирования",
+      "short_description": "Гарантия сохранности ваших данных. Настройка резервного копирования.",
+      "detailed_description": "Автоматизация резервного копирования серверов и хранилищ, настройка планов восстановления.",
+      "icon_class": "fa-solid fa-floppy-disk",
+      "slug": "nastroika-bekapirovaniya"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 5,
+    "fields": {
+      "title": "Пусконаладка видеонаблюдения",
+      "short_description": "Монтаж и настройка IP-камер и систем видеорегистрации.",
+      "detailed_description": "Установка, настройка DVR/NVR, подключение камер и организация удаленного доступа.",
+      "icon_class": "fa-solid fa-video",
+      "slug": "puskovaladka-videonabludeniya"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 6,
+    "fields": {
+      "title": "Установка и настройка турникетов",
+      "short_description": "Внедрение систем контроля и управления доступом (СКУД).",
+      "detailed_description": "Интеграция турникетов, электронных замков и считывателей карт в единую СКУД.",
+      "icon_class": "fa-solid fa-person-through-portal",
+      "slug": "ustanovka-turniketov"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 7,
+    "fields": {
+      "title": "Настройка сети и оборудования",
+      "short_description": "Проектирование и настройка Wi-Fi, VPN и сетевой инфраструктуры.",
+      "detailed_description": "Конфигурация маршрутизаторов (MikroTik, Cisco), коммутаторов и бесшовных Wi-Fi сетей.",
+      "icon_class": "fa-solid fa-network-wired",
+      "slug": "nastroika-seti"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 8,
+    "fields": {
+      "title": "Обслуживание ПК и ноутбуков",
+      "short_description": "Полная техническая поддержка парка компьютеров вашей компании.",
+      "detailed_description": "Установка ПО, лечение вирусов, апгрейд и ремонт компьютеров и ноутбуков.",
+      "icon_class": "fa-solid fa-laptop",
+      "slug": "obsluzhivanie-pk"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 9,
+    "fields": {
+      "title": "Установка антивируса",
+      "short_description": "Корпоративная антивирусная защита (Kaspersky, Dr.Web).",
+      "detailed_description": "Развертывание серверной и пользовательской антивирусной защиты.",
+      "icon_class": "fa-solid fa-shield-virus",
+      "slug": "ustanovka-antivirusa"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 10,
+    "fields": {
+      "title": "Обслуживание принтеров",
+      "short_description": "Настройка, обслуживание и заправка принтеров и МФУ.",
+      "detailed_description": "Настройка сетевой печати, обслуживание и заправка картриджей.",
+      "icon_class": "fa-solid fa-print",
+      "slug": "obsluzhivanie-printerov"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 11,
+    "fields": {
+      "title": "Сборка ПК под запросы",
+      "short_description": "Сборка рабочих станций и серверов под любые задачи.",
+      "detailed_description": "Подбор комплектующих и сборка компьютеров для дизайнеров, инженеров или офисных нужд.",
+      "icon_class": "fa-solid fa-computer",
+      "slug": "sborka-pk"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 12,
+    "fields": {
+      "title": "Запуск и поддержка сайтов",
+      "short_description": "Развертывание и администрирование ваших веб-проектов.",
+      "detailed_description": "Хостинг, настройка веб-сервера (Nginx, Apache), SSL-сертификаты и поддержка сайтов.",
+      "icon_class": "fa-solid fa-globe",
+      "slug": "zapusk-saitov"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 13,
+    "fields": {
+      "title": "1С Бухгалтерия",
+      "short_description": "Внедрение, настройка и поддержка 1С.",
+      "detailed_description": "Установка, обновление и администрирование 1С:Бухгалтерия.",
+      "icon_class": "fa-solid fa-file-invoice-dollar",
+      "slug": "1s-buhgalteriya"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 14,
+    "fields": {
+      "title": "Мониторинг (Zabbix/Grafana)",
+      "short_description": "Настройка систем мониторинга серверов, сети и бекапов.",
+      "detailed_description": "Внедрение Zabbix/Grafana для проактивного мониторинга всей IT-инфраструктуры.",
+      "icon_class": "fa-solid fa-chart-line",
+      "slug": "monitoring"
+    }
+  },
+  {
+    "model": "landing.service",
+    "pk": 15,
+    "fields": {
+      "title": "Пайка оптоволоконного волокна",
+      "short_description": "Монтаж и сварка оптоволоконных линий (ВОЛС).",
+      "detailed_description": "Прокладка и сварка оптоволокна для высокоскоростных сетей.",
+      "icon_class": "fa-solid fa-wave-square",
+      "slug": "paika-volokna"
+    }
+  }
+]

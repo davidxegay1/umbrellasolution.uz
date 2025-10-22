@@ -1,0 +1,200 @@
+/* ---
+"СУПЕР НАВОРОЧЕННЫЙ" ДИЗАЙН V3 - "TECH DARK MODE" С ЛОГОТИПОМ
+--- */
+
+/* --- Базовые настройки и Шрифты --- */
+:root {
+    --bs-primary: #007bff; /* Яркий синий акцент */
+    --bs-primary-rgb: 0, 123, 255;
+    --bs-dark-bg: #0c101c; /* Темно-синий фон */
+    --glass-bg: rgba(25, 35, 50, 0.6); /* Цвет "стекла" */
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* "Tech" шрифты */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bs-dark-bg);
+    color: #f0f0f0;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* --- Градиентная кнопка --- */
+.btn-primary-gradient {
+    background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+.btn-primary-gradient:hover {
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.5);
+    transform: translateY(-3px);
+}
+
+/* --- Шапка (Header) --- */
+.main-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* --- Главный экран (Hero) --- */
+.hero-section {
+    position: relative;
+    padding: 10rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--bs-dark-bg);
+    /* Здесь добавляем ваше изображение логотипа */
+    background-image:
+        url('../img/umbrella_logo_blue.png'), /* Ваш логотип */
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), /* Темный оверлей */
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), /* Сетка */
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size:
+        auto 120%, /* Размер логотипа (80% от высоты секции) */
+        cover,
+        30px 30px,
+        30px 30px;
+    background-position:
+        center center, /* Логотип по центру */
+        center center,
+        center center,
+        center center;
+    background-repeat:
+        no-repeat, /* Логотип не повторяется */
+        no-repeat,
+        repeat,
+        repeat;
+    background-attachment: fixed; /* Эффект параллакса */
+}
+
+.hero-title {
+    text-shadow: 0 0 20px rgba(0, 123, 255, 0.7);
+    animation: glow 1.5s ease-in-out infinite alternate; /* Анимация свечения */
+}
+.hero-subtitle {
+    font-weight: 300;
+}
+
+/* Анимация свечения текста */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px rgba(0, 123, 255, 0.5), 0 0 20px rgba(0, 123, 255, 0.3);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(0, 123, 255, 0.8), 0 0 30px rgba(0, 123, 255, 0.6);
+    }
+}
+
+/* --- Контент --- */
+.content-album {
+    background-color: transparent;
+}
+
+/* --- Анимация появления --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* --- "Стеклянные" Карточки (Glassmorphism) --- */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card-link:hover .glass-card {
+    border-color: rgba(0, 123, 255, 0.5);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Круг для иконки (с градиентом) */
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #00c6ff 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.card-service .card-title {
+    color: #ffffff;
+    font-weight: 700;
+}
+.card-service .card-text {
+    color: #c0c0c0;
+    font-weight: 300;
+}
+
+.btn-details {
+    color: var(--bs-primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.card-link:hover .btn-details {
+    color: #00c6ff;
+    letter-spacing: 0.5px;
+}
+
+/* --- Отзывы (Testimonials) --- */
+.testimonial-card {
+    border-left: 6px solid var(--bs-primary);
+    padding: 2.5rem;
+}
+.testimonial-card figcaption {
+    color: var(--bs-primary);
+}
+
+/* --- Форма Контактов (Contact) --- */
+.form-control-lg {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    color: #ffffff;
+}
+.form-control-lg:focus {
+    background: rgba(0, 0, 0, 0.1);
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+    color: #ffffff;
+}
+.submit-btn {
+    font-family: var(--font-heading);
+}
+
+/* --- Футер (Footer) --- */
+.footer-section {
+    background: #05080e;
+    border-top: 1px solid var(--glass-border);
+}

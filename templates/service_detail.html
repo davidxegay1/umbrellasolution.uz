@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ service.title }} - Umbrella Corporation Support{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-9">
+            <h1 class="display-5 mb-3">
+                {% if service.icon_class %}
+                    <i class="{{ service.icon_class }} text-primary"></i>
+                {% endif %}
+                {{ service.title }}
+            </h1>
+
+            <hr class="my-4">
+
+            <div class="fs-5">
+                {{ service.detailed_description|linebreaksbr|safe }}
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Нужна эта услуга?</h5>
+                    <p class="card-text">Свяжитесь с нами для бесплатной консультации.</p>
+                    <a href="#contact" class="btn btn-primary w-100">Обсудить проект</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
