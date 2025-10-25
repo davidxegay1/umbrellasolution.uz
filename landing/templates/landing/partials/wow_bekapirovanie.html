@@ -1,0 +1,28 @@
+<div class="service-hero-backup py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="backup-visualization">
+            <div class="backup-node source-server glass-card p-4 text-center">
+                <h3 class="fw-bold mb-3">PROD SERVER</h3>
+                <i class="fa-solid fa-server node-icon-large"></i>
+                <div class="data-core-wrapper">
+                    <div class="data-core"></div>
+                    <div class="data-core-label">LIVE DATA</div>
+                </div>
+                <div class="status-value ok mt-3"><i class="fa-solid fa-circle me-2"></i>ONLINE</div>
+            </div>
+            <div class="data-stream-path">
+                <div class="data-snapshot"></div>
+            </div>
+            <div class="backup-node destination-vault glass-card p-4 text-center">
+                <h3 class="fw-bold mb-3">BACKUP VAULT</h3>
+                <i class="fa-solid fa-shield-halved node-icon-large text-primary"></i>
+                <div class="backup-log-wrapper mt-3">
+                    <div class="backup-log-header">BACKUP HISTORY (LIVE)</div>
+                    <ul class="backup-log-list" id="backup-log-list">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

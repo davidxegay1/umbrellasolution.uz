@@ -1,0 +1,22 @@
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var options = {
+            strings: [
+                '$ running /usr/scripts/daily_maintenance.sh...^1000',
+                '$ checking system uptime... 128 days, 4:15:02^500',
+                '$ checking disk integrity (fsck)... [OK]^500',
+                '$ /dev/sda1: 75% used (1.5T / 2.0T)^500',
+                '$ /dev/sdb1: 89% used (1.8T / 2.0T) <span style="color: #ffaa00;">[WARNING]</span>^1000',
+                '$ verifying last backup: backup_20251023.tar.gz... [VERIFIED]^500',
+                '$ scanning for network anomalies (nmap)... [OK]^500',
+                '$ checking firewall rules (ufw)... [ACTIVE]^500',
+                '$ pulling security updates... [NONE]^1000',
+                'SYSTEM HEALTH: <span style="color: #00ff00;">STABLE</span>^500',
+                'Maintenance script finished.'
+            ],
+            typeSpeed: 40, loop: false, showCursor: true, cursorChar: '█',
+        };
+        var typed = new Typed('#maintenance-log', options);
+    });
+</script>

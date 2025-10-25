@@ -1,0 +1,33 @@
+<div class="service-hero-cctv py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="cctv-visualization-grid">
+            <div class="cctv-map-wrapper glass-card">
+                <div class="cctv-map">
+                    <div class="map-room lobby"><span class="map-label">Лобби</span></div>
+                    <div class="map-room corridor"><span class="map-label">Коридор</span></div>
+                    <div class="map-room server-room"><span class="map-label">Серверная</span></div>
+                    <div class="cctv-cam" id="cam1" style="top: 20%; left: 30%;">
+                        <i class="fa-solid fa-video cam-icon"></i>
+                        <div class="cam-view-cone"></div>
+                        <div class="motion-dot"></div>
+                    </div>
+                    <div class="cctv-cam" id="cam2" style="top: 70%; left: 10%;">
+                        <i class="fa-solid fa-video cam-icon"></i>
+                        <div class="cam-view-cone" style="transform: rotate(70deg);"></div>
+                    </div>
+                    <div class="cctv-cam" id="cam3" style="top: 50%; right: 15%;">
+                        <i class="fa-solid fa-video cam-icon"></i>
+                        <div class="cam-view-cone" style="transform: rotate(-90deg); animation-delay: -1s;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="cctv-log-wrapper glass-card">
+                <div class="cctv-log-header">
+                    <i class="fa-solid fa-clipboard-list me-2"></i> LIVE EVENT LOG
+                </div>
+                <ul class="cctv-log-list" id="cctv-log-list"></ul>
+            </div>
+        </div>
+    </div>
+</div>

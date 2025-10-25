@@ -1,0 +1,38 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const turnstile = document.getElementById('turnstileUnit');
+    const indicator = document.getElementById('accessIndicator');
+    const swipeBtn = document.getElementById('swipeCardBtn');
+    const logList = document.getElementById('accessLogList');
+    let accessAllowed = true;
+
+    function addLog(message, granted) {
+        const li = document.createElement('li');
+        li.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+        li.style.color = granted ? '#00ff00' : '#ff5f56';
+        logList.prepend(li);
+        if (logList.children.length > 5) logList.removeChild(logList.lastChild);
+    }
+
+    swipeBtn.addEventListener('click', () => {
+        indicator.className = 'access-indicator'; // Reset
+        turnstile.classList.remove('active');
+
+        setTimeout(() => {
+            if (accessAllowed) {
+                indicator.classList.add('granted');
+                turnstile.classList.add('active');
+                addLog('Доступ разрешен', true);
+            } else {
+                indicator.classList.add('denied');
+                addLog('Доступ запрещен', false);
+            }
+            accessAllowed = !accessAllowed; // Чередуем доступ
+
+            setTimeout(() => {
+                 turnstile.classList.remove('active');
+            }, 1000);
+        }, 300);
+    });
+});
+</script>

@@ -1,0 +1,65 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const buildArea = document.getElementById('pcBuildArea');
+    const powerButton = document.getElementById('powerButtonCase'); // Target the button on the case
+    const systemStatusIndicator = document.getElementById('powerIndicator');
+    const progressBar = document.querySelector('.boot-progress-fill');
+
+    let isSystemOn = false;
+
+    powerButton.addEventListener('click', () => {
+        isSystemOn = !isSystemOn; // Toggle state
+
+        if (isSystemOn) {
+            // --- POWER ON ---
+            buildArea.classList.add('system-on');
+            buildArea.classList.remove('system-off');
+            systemStatusIndicator.textContent = 'ONLINE';
+
+            // Reset and start progress bar animation
+            if(progressBar) {
+                progressBar.style.transition = 'none'; // Disable transition for reset
+                progressBar.style.width = '0%';
+                // Force reflow/repaint before re-enabling transition
+                void progressBar.offsetWidth;
+                // Re-enable transition and start animation
+                progressBar.style.transition = 'width 1s ease-out 0.3s'; // Faster bar, slight delay
+                progressBar.style.width = '100%';
+            }
+        } else {
+            // --- POWER OFF ---
+            buildArea.classList.remove('system-on');
+            buildArea.classList.add('system-off');
+            systemStatusIndicator.textContent = 'OFF';
+
+             // Reset progress bar instantly
+             if(progressBar) {
+                 progressBar.style.transition = 'none';
+                 progressBar.style.width = '0%';
+             }
+        }
+    });
+
+    // Initial state setup
+    buildArea.classList.add('system-off'); // Start as off
+
+});
+</script>
+<style>
+/* Add base classes for JS toggle */
+.pc-poweron-viz.system-on .internal-glow { opacity: 0.7; }
+.pc-poweron-viz.system-on .monitor-screen { background: #0a101a; box-shadow: 0 0 25px rgba(0, 123, 255, 0.5); }
+.pc-poweron-viz.system-on .boot-screen-content { opacity: 1; }
+.pc-poweron-viz.system-on .cooler-fan { animation: spin-fan 0.8s linear infinite; }
+.pc-poweron-viz.system-on .gpu-fan { animation: spin-fan 1.2s linear infinite; }
+.pc-poweron-viz.system-on .ram-stick { opacity: 1; box-shadow: 0 0 10px #00ff00; }
+.pc-poweron-viz.system-on .power-indicator { color: #00ffea; border-color: #00ffea; box-shadow: 0 0 10px #00ffea; }
+
+.pc-poweron-viz.system-off .internal-glow { opacity: 0; }
+.pc-poweron-viz.system-off .monitor-screen { background: #050505; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.pc-poweron-viz.system-off .boot-screen-content { opacity: 0; }
+.pc-poweron-viz.system-off .cooler-fan { animation: none; }
+.pc-poweron-viz.system-off .gpu-fan { animation: none; }
+.pc-poweron-viz.system-off .ram-stick { opacity: 0.5; box-shadow: none;}
+.pc-poweron-viz.system-off .power-indicator { color: #ff5f56; border-color: #ff5f56; box-shadow: 0 0 10px #ff5f56; }
+</style>

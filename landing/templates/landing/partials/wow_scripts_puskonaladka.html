@@ -1,0 +1,24 @@
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var options = {
+            strings: [
+                '$ Initializing Core Systems...^1000',
+                '$ Verifying Hardware Integrity... [STATUS: <span class="text-success">OK</span>]^500',
+                '$ Deploying OS Image: Linux Kernel 5.15.0-UMBRELLA... [DONE]^500',
+                '$ Configuring Network Interface: eth0 (192.168.1.10/24)... [ACTIVE]^1000',
+                '$ Establishing Secure Shell (SSH) Access... [PORT: 22]^500',
+                '$ Initializing Database Service: PostgreSQL... [READY]^500',
+                '$ Setting up Distributed Storage Access... [CONNECTED]^500',
+                '$ Activating Firewall & Security Policies... [ENABLED]^1000',
+                '$ Installing Monitoring Agents (Zabbix)... [COMPLETE]^500',
+                '$ Enabling Automatic Backup Schedule... [SCHEDULED]^500',
+                '<span style="color: #00c6ff;">UMBRELLA-SERVER-01 Ready for Production.</span>^1000',
+                'System Status: <span style="color: #00ff00;">ONLINE</span>^500',
+                'Awaiting further commands... '
+            ],
+            typeSpeed: 40, loop: false, showCursor: true, cursorChar: '█',
+        };
+        var typed = new Typed('#server-log', options);
+    });
+</script>

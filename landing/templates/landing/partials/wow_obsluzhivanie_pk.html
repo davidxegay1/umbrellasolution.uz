@@ -1,0 +1,27 @@
+<div class="service-hero-pc-maint py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="pc-optimization-viz">
+            <div class="system-status-panel">
+                <div class="status-item-maint fade-in">
+                    <div class="label">Статус Системы</div>
+                    <div class="value" id="pcSystemStatus">СКАНИРОВАНИЕ...</div>
+                </div>
+                <div class="status-item-maint fade-in" style="animation-delay: 0.2s;">
+                    <div class="label">Загрузка CPU</div>
+                    <div class="value" id="pcCpuLoad">75%</div>
+                </div>
+                <div class="status-item-maint fade-in" style="animation-delay: 0.4s;">
+                    <div class="label">Процесс Оптимизации</div>
+                    <div class="progress-bar-maint">
+                        <div class="progress-bar-maint-fill" id="pcProgressBar"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="optimization-process fade-in" style="animation-delay: 0.6s;">
+                <i class="fa-solid fa-cog process-icon" id="pcProcessIcon"></i>
+                <div class="process-status" id="pcProcessStatus">Проверка дисков...</div>
+            </div>
+        </div>
+    </div>
+</div>

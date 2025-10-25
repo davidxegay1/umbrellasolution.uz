@@ -1,0 +1,89 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const container = document.getElementById('threatContainer');
+    const shield = document.querySelector('.shield-icon');
+    const logList = document.getElementById('avLogList');
+    const icons = ['fa-bug', 'fa-spider', 'fa-skull-crossbones', 'fa-biohazard'];
+    let threatId = 1;
+
+    function addLog(message, type) {
+        const entry = document.createElement('div');
+        entry.className = `log-entry-av ${type}`;
+        entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logList.prepend(entry);
+        if (logList.children.length > 5) logList.removeChild(logList.lastChild);
+    }
+
+    function createThreat() {
+        if (!container || !shield) return;
+        const threat = document.createElement('i');
+        const iconClass = icons[Math.floor(Math.random() * icons.length)];
+        threat.className = `fa-solid ${iconClass} threat`;
+
+        const side = Math.floor(Math.random() * 4);
+        let startX, startY;
+        if (side === 0) {
+            startX = Math.random() * 100 + '%';
+            startY = '-10%';
+        } else if (side === 1) {
+            startX = '110%';
+            startY = Math.random() * 100 + '%';
+        } else if (side === 2) {
+            startX = Math.random() * 100 + '%';
+            startY = '110%';
+        } else {
+            startX = '-10%';
+            startY = Math.random() * 100 + '%';
+        }
+        threat.style.left = startX;
+        threat.style.top = startY;
+        container.appendChild(threat);
+
+        const shieldRect = shield.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        const targetX = shieldRect.left + shieldRect.width / 2 - containerRect.left;
+        const targetY = shieldRect.top + shieldRect.height / 2 - containerRect.top;
+
+        const duration = Math.random() * 3 + 3;
+        threat.style.animation = `move-threat ${duration}s linear`;
+        threat.style.setProperty('--targetX', `${targetX}px`);
+        threat.style.setProperty('--targetY', `${targetY}px`);
+
+        const currentThreatId = threatId++;
+        addLog(`Угроза ${currentThreatId} (${iconClass}) обнаружена`, 'detected');
+
+        threat.addEventListener('animationend', () => {
+            const zap = document.createElement('div');
+            zap.className = 'zap-effect';
+            zap.style.left = `${targetX - 15}px`;
+            zap.style.top = `${targetY - 15}px`;
+            container.appendChild(zap);
+            threat.remove();
+            addLog(`Угроза ${currentThreatId} нейтрализована`, 'neutralized');
+            setTimeout(() => zap.remove(), 300);
+        });
+    }
+
+    setInterval(createThreat, Math.random() * 2000 + 2000);
+    createThreat();
+});
+</script>
+<style>
+    /* Необходимое дополнение для работы JS */
+    @keyframes move-threat {
+        0% {
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            left: var(--targetX, 50%);
+            top: var(--targetY, 50%);
+        }
+    }
+</style>

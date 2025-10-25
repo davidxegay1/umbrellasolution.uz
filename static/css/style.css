@@ -1,5 +1,7 @@
 /* ---
+=================================================
 "СУПЕР НАВОРОЧЕННЫЙ" ДИЗАЙН V3 - "TECH DARK MODE" С ЛОГОТИПОМ
+=================================================
 --- */
 
 /* --- Базовые настройки и Шрифты --- */
@@ -64,7 +66,7 @@ h1, h2, h3, h4, h5, .navbar-brand {
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), /* Сетка */
         linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size:
-        auto 120%, /* Размер логотипа (80% от высоты секции) */
+        auto 80%, /* Размер логотипа (80% от высоты секции) */
         cover,
         30px 30px,
         30px 30px;
@@ -198,3 +200,476 @@ h1, h2, h3, h4, h5, .navbar-brand {
     background: #05080e;
     border-top: 1px solid var(--glass-border);
 }
+
+/* ---
+=================================================
+    СТИЛИ ДЛЯ "ВАУ" СТРАНИЦ УСЛУГ
+=================================================
+--- */
+
+/* --- Секция с анимацией (общая) --- */
+.service-hero-animation,
+.service-hero-monitoring,
+.service-hero-storage,
+.service-hero-backup,
+.service-hero-cctv,
+.service-hero-turnstile,
+.service-hero-network,
+.service-hero-pc-maint,
+.service-hero-antivirus,
+.service-hero-printer,
+.service-hero-pc-assembly,
+.service-hero-deploy,
+.service-hero-1c,
+.service-hero-monitoring-adv,
+.service-hero-fiber {
+    padding: 6rem 0;
+    background-color: #05080e; /* Темный фон для "ВАУ"-секций */
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.service-content-text {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem; /* Отступ от "ВАУ"-секции */
+}
+
+/* --- Общие для консолей --- */
+.console-box { border-radius: 8px; overflow: hidden; }
+.console-header { background: #333; padding: 8px 12px; display: flex; align-items: center; }
+.console-light { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+.console-light.red { background: #ff5f56; }
+.console-light.amber { background: #ffbd2e; }
+.console-light.green { background: #27c93f; }
+.console-title { color: #ccc; font-size: 0.9rem; margin-left: auto; }
+.console-body { background: #000; font-family: 'Courier New', Courier, monospace; padding: 1.5rem; min-height: 350px; max-height: 350px; overflow-y: auto; white-space: pre-wrap; word-wrap: break-word; }
+.console-body .typed-cursor { opacity: 1; animation: blink 0.7s infinite; }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+.console-box-blue .console-header { background: #004a99; }
+.console-box-blue .console-body { background: #001a33; color: #00c6ff; }
+.console-box-blue .console-body .typed-cursor { color: #00c6ff; }
+.console-box-amber .console-header { background: #a15c00; }
+.console-box-amber .console-body { background: #2b1a00; color: #ffaa00; }
+.console-box-amber .console-body .typed-cursor { color: #ffaa00; }
+.console-box .console-body .text-success { color: #00ff00; }
+.console-box .console-body .text-warning { color: #ffaa00; }
+.console-box .console-body .text-danger { color: #ff5f56; }
+
+/* --- ВАУ 1: Пусконаладка (Схема) --- */
+@keyframes flow { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+.server-diagram { position: relative; height: 600px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; overflow: hidden; }
+.diagram-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; }
+.server-rack-diagram { background: #1a1a2e; border: 1px solid #4a4a6e; border-radius: 8px; padding: 15px; box-shadow: 0 0 20px rgba(0, 123, 255, 0.2); width: 150px; }
+.server-unit-diagram { background: #0d121c; border: 1px solid #333; border-radius: 4px; padding: 15px 10px; text-align: center; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.7); }
+.server-icon { font-size: 3rem; color: var(--bs-primary); margin-bottom: 10px; }
+.server-label-diagram { font-family: var(--font-heading); font-size: 0.9rem; color: #eee; margin-bottom: 5px; }
+.server-lights-diagram { display: flex; justify-content: center; gap: 5px; }
+.led-green-diagram, .led-amber-diagram { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+.led-green-diagram { background: #00ff00; box-shadow: 0 0 8px #00ff00; }
+.led-amber-diagram { background: #ffaa00; box-shadow: 0 0 8px #ffaa00; }
+.led-green-diagram.blink { animation: blink-green 1s infinite; }
+.led-green-diagram.blink-fast { animation: blink-green 0.3s infinite; }
+.led-amber-diagram.blink { animation: blink-amber 1.5s infinite; }
+.led-amber-diagram.blink-fast { animation: blink-amber 0.5s infinite; }
+.diagram-node { position: absolute; width: 100px; height: 100px; background: rgba(var(--bs-primary-rgb), 0.1); border: 1px solid rgba(var(--bs-primary-rgb), 0.3); border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10px; box-shadow: 0 0 15px rgba(0, 123, 255, 0.3); backdrop-filter: blur(5px); z-index: 5; transition: all 0.3s ease; }
+.diagram-node:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(0, 123, 255, 0.5); }
+.node-icon { font-size: 2.5rem; color: var(--bs-primary); margin-bottom: 5px; }
+.node-label { font-family: var(--font-body); font-size: 0.8rem; color: #eee; }
+.diagram-node.db { top: 10%; left: 15%; }
+.diagram-node.storage { top: 10%; right: 15%; }
+.diagram-node.network { bottom: 10%; left: 15%; }
+.diagram-node.security { bottom: 10%; right: 15%; }
+.connection { position: absolute; background-color: rgba(var(--bs-primary-rgb), 0.3); background-image: linear-gradient(90deg, transparent 50%, rgba(var(--bs-primary-rgb), 0.8) 50%); background-size: 20px 2px; animation: flow 1s linear infinite; z-index: 1; height: 2px; transform-origin: left center; }
+.conn-db { top: 25%; left: 35%; width: 15%; transform: rotate(0deg); } /* Примерные позиции */
+.conn-storage { top: 25%; right: 35%; width: 15%; transform: rotate(0deg); }
+.conn-network { bottom: 25%; left: 35%; width: 15%; transform: rotate(0deg); }
+.conn-security { bottom: 25%; right: 35%; width: 15%; transform: rotate(0deg); }
+.tech-list { list-style: none; padding-left: 0; }
+.tech-list li { margin-bottom: 10px; font-size: 1.1rem; display: flex; align-items: flex-start; color: #e0e0e0; }
+.tech-list li i { margin-top: 5px; }
+
+/* --- ВАУ 2: Обслуживание (Дашборд) --- */
+.monitoring-dashboard { height: 100%; }
+.chart-box { background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; position: relative; overflow: hidden; }
+.chart-title { font-family: var(--font-heading); font-size: 0.9rem; color: #aaa; text-transform: uppercase; margin-bottom: 0.5rem; }
+.chart-graph { width: 100%; height: 80px; background: linear-gradient(to top, rgba(0, 123, 255, 0.1), transparent); position: relative; overflow: hidden; }
+.chart-value { font-family: var(--font-heading); font-size: 1.5rem; color: #fff; position: absolute; top: 0.75rem; right: 1rem; }
+.graph-line-cpu, .graph-line-net { width: 100%; height: 100%; position: absolute; bottom: 0; left: 0; background: linear-gradient(to right, transparent, #00c6ff, #007bff, transparent); background-size: 200% 100%; animation: pulse-graph 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.graph-line-cpu { clip-path: polygon(0% 60%, 10% 40%, 20% 50%, 30% 30%, 40% 45%, 50% 55%, 60% 70%, 70% 60%, 80% 50%, 90% 65%, 100% 75%, 100% 100%, 0% 100%); }
+.graph-line-net { animation-delay: -2s; clip-path: polygon(0% 50%, 10% 60%, 20% 55%, 30% 70%, 40% 60%, 50% 50%, 60% 40%, 70% 55%, 80% 65%, 90% 50%, 100% 60%, 100% 100%, 0% 100%); }
+@keyframes pulse-graph { 0% { transform: translateX(-50%); opacity: 0.5; } 50% { transform: translateX(0%); opacity: 1; } 100% { transform: translateX(50%); opacity: 0.5; } }
+.service-status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.status-item { background: rgba(0,0,0,0.2); border-radius: 6px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+.status-light-text { font-size: 1.1rem; color: #eee; }
+.status-value { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; }
+.status-value.ok { color: #00ff00; }
+.status-value.warn { color: #ffaa00; animation: pulse-warn 1.5s infinite; }
+.status-value.critical { color: #ff5f56; animation: pulse-critical 1s infinite; }
+.status-value i { font-size: 0.8rem; text-shadow: 0 0 8px; }
+@keyframes pulse-warn { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+@keyframes pulse-critical { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* --- ВАУ 3: Хранилище (Диски) --- */
+.storage-array-visualization { min-height: 500px; }
+.storage-chassis { background: #1a1a2e; border: 1px solid #4a4a6e; border-radius: 8px; padding: 1.5rem; box-shadow: 0 0 20px rgba(0, 123, 255, 0.2); }
+.disk-bay { background: #0d121c; border: 1px solid #333; border-radius: 4px; margin-bottom: 1rem; padding: 0.5rem 1rem; box-shadow: inset 0 0 10px rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: space-between; }
+.disk-face { display: flex; align-items: center; }
+.disk-label { font-family: var(--font-heading); color: #aaa; margin-right: 1rem; }
+.disk-led { width: 12px; height: 12px; border-radius: 50%; background: #00ff00; box-shadow: 0 0 8px #00ff00; }
+.disk-led.blink { animation: blink-green 1s infinite; }
+.disk-led.blink-fast { animation: blink-green 0.3s infinite; }
+.data-flow { width: 60%; height: 10px; background: rgba(0,0,0,0.3); border-radius: 2px; position: relative; overflow: hidden; }
+.data-block { position: absolute; width: 8px; height: 8px; background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%); box-shadow: 0 0 5px #00c6ff; border-radius: 1px; top: 1px; animation: data-flow-animation 2s linear infinite; }
+.data-block:nth-child(2) { animation-delay: -0.5s; }
+.data-block:nth-child(3) { animation-delay: -1.2s; }
+.data-block.parity { background: linear-gradient(90deg, #ffaa00 0%, #ffdd00 100%); box-shadow: 0 0 5px #ffaa00; }
+@keyframes data-flow-animation { 0% { transform: translateX(-100%); } 100% { transform: translateX(1000%); } }
+.storage-stats-panel { background: rgba(0,0,0,0.2); border-radius: 8px; padding: 1rem; }
+.stat-item { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.stat-label { font-family: var(--font-heading); font-size: 0.9rem; color: #aaa; text-transform: uppercase; }
+.stat-value { font-family: var(--font-heading); font-size: 1.1rem; color: #fff; font-weight: 700; }
+.capacity-bar-bg { width: 100%; height: 20px; background: #0d121c; border: 1px solid var(--glass-border); border-radius: 4px; padding: 2px; }
+.capacity-bar-fill { height: 100%; background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%); border-radius: 2px; box-shadow: 0 0 10px rgba(0, 123, 255, 0.5); }
+
+/* --- ВАУ 4: Бекапирование (Поток данных) --- */
+.backup-visualization { display: flex; align-items: center; justify-content: space-between; min-height: 400px; }
+.backup-node { flex: 1; min-height: 350px; }
+.node-icon-large { font-size: 5rem; margin-bottom: 1rem; color: #aaa; }
+.node-icon-large.text-primary { text-shadow: 0 0 20px rgba(0, 123, 255, 0.7); }
+.data-core-wrapper { position: relative; width: 150px; height: 150px; margin: 1rem auto; display: flex; align-items: center; justify-content: center; }
+.data-core { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(0,123,255,1) 0%, rgba(0,74,153,0.5) 60%, transparent 100%); box-shadow: 0 0 20px rgba(0,123,255,0.7), 0 0 40px rgba(0,123,255,0.5); animation: pulse-core 2s ease-in-out infinite; }
+.data-core-label { position: absolute; font-family: var(--font-heading); color: #fff; text-shadow: 0 0 5px #000; }
+@keyframes pulse-core { 0% { transform: scale(0.95); box-shadow: 0 0 20px rgba(0,123,255,0.7), 0 0 40px rgba(0,123,255,0.5); } 50% { transform: scale(1); box-shadow: 0 0 30px rgba(0,198,255,1), 0 0 60px rgba(0,198,255,0.7); } 100% { transform: scale(0.95); box-shadow: 0 0 20px rgba(0,123,255,0.7), 0 0 40px rgba(0,123,255,0.5); } }
+.data-stream-path { flex: 2; height: 10px; position: relative; background: linear-gradient(90deg, rgba(0, 123, 255, 0.5) 0%, rgba(0, 123, 255, 0.1) 50%, rgba(0, 123, 255, 0.5) 100%); border-radius: 5px; margin: 0 1rem; }
+.data-snapshot { position: absolute; width: 25px; height: 25px; top: 50%; left: 10px; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle, #fff 0%, #00c6ff 100%); box-shadow: 0 0 15px #00c6ff; opacity: 0; animation: data-stream-animation 4s linear infinite; }
+@keyframes data-stream-animation { 0% { left: 10px; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 35px); opacity: 0; } }
+.backup-log-wrapper { background: rgba(0,0,0,0.3); border-radius: 6px; height: 180px; display: flex; flex-direction: column; }
+.backup-log-header { font-family: var(--font-heading); color: #aaa; padding: 0.5rem; border-bottom: 1px solid var(--glass-border); }
+.backup-log-list { list-style: none; padding: 0.5rem; margin: 0; overflow-y: auto; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; flex-grow: 1; }
+.backup-log-list li { background: rgba(0,0,0,0.2); padding: 5px; border-radius: 4px; margin-bottom: 5px; color: #eee; }
+
+/* --- ВАУ 5: Видеонаблюдение (Карта) --- */
+.cctv-visualization-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; min-height: 500px; }
+.cctv-map-wrapper { height: 100%; }
+.cctv-map { position: relative; height: 100%; min-height: 500px; background-color: rgba(0, 74, 153, 0.05); background-image: linear-gradient(rgba(0, 123, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 123, 255, 0.1) 1px, transparent 1px); background-size: 50px 50px; border-radius: 8px; border: 1px solid rgba(0, 123, 255, 0.2); overflow: hidden; }
+.map-room { position: absolute; border: 2px solid rgba(0, 123, 255, 0.3); }
+.map-label { position: absolute; top: 5px; left: 5px; color: rgba(0, 123, 255, 0.4); font-family: var(--font-heading); font-size: 0.9rem; }
+.lobby { top: 10%; left: 5%; width: 40%; height: 50%; }
+.corridor { top: 10%; left: 45%; width: 50%; height: 20%; }
+.server-room { top: 30%; right: 5%; width: 30%; height: 60%; background: rgba(255,0,0,0.05); border-color: rgba(255,0,0,0.2); }
+.cctv-cam { position: absolute; z-index: 10; }
+.cam-icon { font-size: 1.5rem; color: var(--bs-primary); text-shadow: 0 0 10px var(--bs-primary); transition: all 0.3s ease; }
+.cam-view-cone { position: absolute; top: -50px; left: 8px; width: 0; height: 0; border-style: solid; border-width: 120px 60px 0 60px; border-color: rgba(0, 198, 255, 0.2) transparent transparent transparent; transform-origin: 50% 100%; animation: scan 5s ease-in-out infinite alternate; }
+@keyframes scan { 0% { transform: rotate(-30deg); } 100% { transform: rotate(30deg); } }
+.cctv-log-wrapper { height: 100%; min-height: 500px; display: flex; flex-direction: column; }
+.cctv-log-header { font-family: var(--font-heading); color: #eee; padding: 1rem; border-bottom: 1px solid var(--glass-border); font-size: 1.1rem; background: rgba(0,0,0,0.2); }
+.cctv-log-list { list-style: none; padding: 1rem; margin: 0; overflow-y: auto; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; flex-grow: 1; }
+.cctv-log-list li { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--glass-border); }
+.cctv-log-list li.event-info { color: #00c6ff; }
+.cctv-log-list li.event-alert { color: #ff5f56; font-weight: 700; }
+.motion-dot { position: absolute; top: -80px; left: 20px; width: 20px; height: 20px; background: #ff5f56; border-radius: 50%; box-shadow: 0 0 15px #ff5f56, 0 0 25px #ff5f56; opacity: 0; transform: scale(0); transition: all 0.3s ease; }
+.cctv-cam.event-active .cam-icon { color: #ff5f56; text-shadow: 0 0 15px #ff5f56, 0 0 25px #ff5f56; animation: pulse-critical 1s infinite; }
+.cctv-cam.event-active .cam-view-cone { border-top-color: rgba(255, 95, 86, 0.4); animation: none; }
+.cctv-cam.event-active .motion-dot { opacity: 1; transform: scale(1); }
+
+/* --- ВАУ 6: Турникеты --- */
+.turnstile-visualization { display: flex; align-items: center; justify-content: center; min-height: 400px; gap: 2rem; }
+.turnstile { perspective: 800px; width: 150px; height: 180px; position: relative; }
+.turnstile-base { width: 100%; height: 20px; background: linear-gradient(#555, #222); border-radius: 5px 5px 0 0; position: absolute; bottom: 0; }
+.turnstile-rotor { width: 20px; height: 160px; background: #ccc; position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); }
+.turnstile-arm { width: 100px; height: 10px; background: linear-gradient(#ddd, #aaa); border-radius: 5px; position: absolute; top: 50px; left: 25px; transform-origin: 10px 5px; transition: transform 0.5s ease-in-out; }
+.arm-1 { transform: rotate(0deg); }
+.arm-2 { transform: rotate(120deg); }
+.arm-3 { transform: rotate(240deg); }
+.turnstile.active .arm-1 { transform: rotate(120deg); }
+.turnstile.active .arm-2 { transform: rotate(240deg); }
+.turnstile.active .arm-3 { transform: rotate(360deg); }
+.access-control-panel { text-align: center; }
+.card-reader { width: 80px; height: 120px; background: #333; border: 1px solid #555; border-radius: 8px; margin: 0 auto 1rem; position: relative; }
+.card-reader::before { content:""; position: absolute; top: 40%; left: 10px; right: 10px; height: 5px; background: linear-gradient(90deg, transparent, #00c6ff, transparent); animation: scan-line 2s linear infinite; }
+@keyframes scan-line { 0% { background: linear-gradient(90deg, transparent, #00c6ff, transparent); } 50% { background: linear-gradient(90deg, transparent, #fff, transparent); } 100% { background: linear-gradient(90deg, transparent, #00c6ff, transparent); }}
+.access-indicator { width: 50px; height: 50px; border-radius: 50%; margin: 1rem auto; background: #555; transition: all 0.3s ease; }
+.access-indicator.granted { background: #00ff00; box-shadow: 0 0 15px #00ff00; }
+.access-indicator.denied { background: #ff0000; box-shadow: 0 0 15px #ff0000; animation: shake 0.5s; }
+@keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);}}
+.access-log { font-family: 'Courier New', monospace; font-size: 0.9rem; color: #aaa; text-align: left; max-height: 100px; overflow-y: auto; }
+
+/* --- ВАУ 7: Сеть --- */
+.network-topology { position: relative; height: 500px; border-radius: 12px; display: flex; justify-content: center; align-items: center; }
+.network-node { position: absolute; text-align: center; color: #eee; }
+.node-icon-net { font-size: 3rem; margin-bottom: 5px; text-shadow: 0 0 10px; }
+.router { top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;}
+.server-net { top: 20%; left: 30%; }
+.pc-net { top: 70%; left: 30%; }
+.wifi-net { top: 20%; right: 30%; }
+.firewall-net { top: 70%; right: 30%; }
+.network-line { position: absolute; background-color: rgba(0, 123, 255, 0.3); height: 2px; transform-origin: 0 0; z-index: 1; background-image: linear-gradient(90deg, transparent 50%, #00c6ff 50%); background-size: 10px 2px; animation: flow 1s linear infinite; }
+
+/* --- ВАУ 8: Обслуживание ПК --- */
+.pc-optimization-viz { display: flex; align-items: center; justify-content: space-around; min-height: 400px; }
+.system-status-panel { width: 40%; }
+.status-item-maint { background: var(--glass-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--glass-border); }
+.status-item-maint .label { color: #aaa; font-size: 0.9rem; text-transform: uppercase; }
+.status-item-maint .value { font-family: var(--font-heading); font-size: 1.5rem; color: #fff; }
+.progress-bar-maint { height: 10px; background: rgba(0,0,0,0.3); border-radius: 5px; overflow: hidden; margin-top: 0.5rem; }
+.progress-bar-maint-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%); transition: width 0.5s ease-out; }
+.optimization-process { width: 50%; text-align: center; }
+.process-icon { font-size: 6rem; color: var(--bs-primary); margin-bottom: 1rem; display: inline-block; }
+.process-icon.fa-cog { animation: spin 4s linear infinite; }
+.process-icon.fa-sync { animation: spin 3s linear infinite reverse; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.process-status { font-family: var(--font-heading); font-size: 1.8rem; color: #00c6ff; margin-top: 1rem; }
+
+/* --- ВАУ 9: Антивирус --- */
+.antivirus-shield-viz { position: relative; height: 500px; border-radius: 12px; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+.shield-icon { font-size: 10rem; color: var(--bs-primary); text-shadow: 0 0 30px rgba(0, 123, 255, 0.7); z-index: 10; animation: shield-pulse 2s infinite; }
+@keyframes shield-pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } }
+.threat { position: absolute; font-size: 2rem; color: #ff5f56; animation: move-threat 5s linear infinite; opacity: 0; z-index: 5; }
+/* Добавляем переменные для target в keyframes */
+@keyframes move-threat { 0% { opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; left: var(--targetX, 50%); top: var(--targetY, 50%); } }
+.zap-effect { position: absolute; width: 30px; height: 30px; background: radial-gradient(circle, #fff 0%, #00c6ff 50%, transparent 70%); border-radius: 50%; opacity: 0; transform: scale(0); z-index: 15; animation: zap 0.3s ease-out; }
+@keyframes zap { 0% { opacity: 1; transform: scale(0.5); } 100% { opacity: 0; transform: scale(2); } }
+.threat-log-av { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; max-height: 100px; overflow-y: auto; font-family: 'Courier New', monospace; color: #aaa; font-size: 0.9rem; }
+.log-entry-av { margin-bottom: 5px; }
+.log-entry-av.detected { color: #ffaa00; }
+.log-entry-av.neutralized { color: #00ff00; }
+
+/* --- ВАУ 10: Принтеры --- */
+.printer-viz { display: flex; align-items: center; justify-content: space-around; min-height: 400px; gap: 2rem; }
+.printer-icon-area { text-align: center; }
+.printer-icon { font-size: 8rem; color: #ccc; position: relative; }
+.print-job-in, .print-job-out { position: absolute; font-size: 2rem; color: #fff; opacity: 0; }
+.print-job-in { top: 0; left: -50px; animation: print-in 2s linear infinite; }
+.print-job-out { bottom: 0; right: -50px; animation: print-out 2s linear infinite; animation-delay: 1s; }
+@keyframes print-in { 0% { opacity: 0; transform: translateX(-20px) rotate(-15deg); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(50px) rotate(0deg); } }
+@keyframes print-out { 0% { opacity: 0; transform: translateX(-50px) rotate(0deg); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(20px) rotate(15deg); } }
+.printer-status-panel { width: 50%; }
+.ink-level { margin-bottom: 1rem; }
+.ink-label { color: #aaa; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.ink-bar-bg { height: 15px; background: rgba(0,0,0,0.3); border-radius: 3px; overflow: hidden; border: 1px solid var(--glass-border); }
+.ink-bar-fill { height: 100%; transition: width 0.5s ease; }
+.ink-bar-fill.cyan { background: #00c6ff; }
+.ink-bar-fill.magenta { background: #ff00ff; }
+.ink-bar-fill.yellow { background: #ffee00; }
+.ink-bar-fill.black { background: #555; }
+.printer-status-display { font-family: var(--font-heading); font-size: 1.5rem; text-align: center; color: #00ff00; margin-top: 1rem; }
+
+/* --- ВАУ 11: Сборка ПК --- */
+.pc-assembly-viz { position: relative; height: 500px; border-radius: 12px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.pc-component { position: absolute; font-size: 3rem; color: #ccc; transition: all 1s ease-in-out; text-align: center; }
+.component-label { font-size: 0.7rem; color: #aaa; display: block; margin-top: 5px; opacity: 0; transition: opacity 0.5s ease-in-out; }
+.pc-assembly-viz.assembled .component-label { opacity: 1; transition-delay: 0.5s; }
+.mobo { font-size: 8rem; color: #004d00; transition-delay: 0s !important; } /* Motherboard */
+.cpu { top: 40%; left: 45%; transition-delay: 0.5s; color: #aaa; } /* CPU */
+.ram1 { top: 30%; left: 55%; font-size: 1.5rem; transition-delay: 1s; color: #ddd; } /* RAM */
+.ram2 { top: 35%; left: 55%; font-size: 1.5rem; transition-delay: 1.2s; color: #ddd; } /* RAM */
+.gpu { top: 60%; left: 40%; font-size: 4rem; transform: rotate(90deg); transition-delay: 1.5s; color: #eee; } /* GPU */
+.psu { bottom: 10%; right: 10%; font-size: 4rem; transition-delay: 2s; color: #888; } /* PSU */
+.case-icon { position: absolute; font-size: 15rem; color: rgba(255, 255, 255, 0.1); opacity: 0; transition: opacity 1s ease-in-out; transition-delay: 2.5s; } /* Case appears last */
+.pc-assembly-viz.assembled .mobo { transform: scale(0.8); }
+.pc-assembly-viz.assembled .cpu { top: 48%; left: 48%; transform: scale(0.8); }
+.pc-assembly-viz.assembled .ram1 { top: 45%; left: 52%; transform: scale(0.8); }
+.pc-assembly-viz.assembled .ram2 { top: 49%; left: 52%; transform: scale(0.8); }
+.pc-assembly-viz.assembled .gpu { top: 55%; left: 45%; transform: scale(0.8) rotate(90deg); }
+.pc-assembly-viz.assembled .psu { bottom: 25%; right: 35%; transform: scale(0.8); }
+.pc-assembly-viz.assembled .case-icon { opacity: 1; }
+
+/* --- ВАУ 12: Запуск Сайтов --- */
+.deployment-pipeline-viz { display: flex; align-items: center; justify-content: space-around; min-height: 300px; border-radius: 12px; padding: 2rem; }
+.pipeline-stage { text-align: center; position: relative; }
+.stage-icon { font-size: 4rem; color: #aaa; margin-bottom: 1rem; transition: color 0.5s ease, transform 0.5s ease; }
+.stage-label { font-family: var(--font-heading); color: #aaa; transition: color 0.5s ease; }
+.pipeline-arrow { font-size: 3rem; color: rgba(255,255,255,0.2); margin: 0 1rem; }
+.pipeline-stage.active .stage-icon { color: var(--bs-primary); transform: scale(1.1); animation: pulse-stage 1s infinite; }
+.pipeline-stage.active .stage-label { color: var(--bs-primary); }
+@keyframes pulse-stage { 0%, 100% { text-shadow: 0 0 10px rgba(0, 123, 255, 0.5); } 50% { text-shadow: 0 0 20px rgba(0, 123, 255, 1); } }
+.pipeline-stage.done .stage-icon { color: #00ff00; }
+.pipeline-stage.done .stage-label { color: #00ff00; }
+.rocket-icon { animation: launch 1s ease-out forwards; animation-delay: 2.5s; /* Delay until deploy stage */ opacity: 0; }
+@keyframes launch { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 0; transform: translateY(-100px) rotate(15deg); } }
+
+/* --- ВАУ 13: 1С --- */
+.one-c-viz { display: flex; align-items: center; justify-content: space-around; min-height: 400px; gap: 2rem; border-radius: 12px; padding: 2rem; }
+.data-processing-flow { width: 50%; position: relative; height: 300px; }
+.data-block-1c { position: absolute; font-size: 1.5rem; color: #ffaa00; opacity: 0; animation: flow-1c 4s linear infinite; }
+.data-block-1c:nth-child(1) { top: 10%; left: 0; animation-delay: 0s; }
+.data-block-1c:nth-child(2) { top: 30%; left: 0; animation-delay: -1s; }
+.data-block-1c:nth-child(3) { top: 50%; left: 0; animation-delay: -2s; }
+.data-block-1c:nth-child(4) { top: 70%; left: 0; animation-delay: -3s; }
+@keyframes flow-1c { 0% { opacity: 0; transform: translateX(0) rotate(0deg); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(200px) rotate(360deg); } } /* Move towards center */
+.one-c-engine { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.engine-icon { font-size: 6rem; color: #ffeb3b; text-shadow: 0 0 20px #ffeb3b; animation: pulse-core 2s infinite; }
+.engine-label { color: #ffeb3b; font-family: var(--font-heading); margin-top: 10px; }
+.report-generation { width: 40%; text-align: center; }
+.report-icon { font-size: 5rem; color: #00ff00; margin-bottom: 1rem; opacity: 0; animation: generate-report 4s linear infinite; animation-delay: 2s; }
+@keyframes generate-report { 0% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.5); } }
+.report-label { color: #00ff00; font-family: var(--font-heading); }
+
+/* --- ВАУ 14: Мониторинг --- */
+.monitoring-advanced-dash { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.dash-widget { border-radius: 8px; padding: 1.5rem; }
+.widget-title { font-family: var(--font-heading); color: #aaa; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 1rem; }
+.mini-chart { height: 60px; background: linear-gradient(to right, #007bff, #00c6ff); border-radius: 4px; position: relative; overflow: hidden; }
+.mini-chart::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+@keyframes shimmer { 0% { background-position: -100% 0; } 100% { background-position: 100% 0; } }
+.world-map-widget { grid-column: span 2; position: relative; height: 300px; background-image: url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"); background-size: contain; background-repeat: no-repeat; background-position: center; filter: invert(1) grayscale(1) brightness(0.5) contrast(2); } /* Инвертируем карту для темной темы */
+.map-ping-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #00ff00; box-shadow: 0 0 10px #00ff00; animation: ping 1.5s infinite; }
+.dot-eu { top: 30%; left: 45%; animation-delay: -0.5s; }
+.dot-us { top: 40%; left: 20%; animation-delay: -1s; }
+.dot-asia { top: 45%; right: 25%; }
+@keyframes ping { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(2); opacity: 0.5; } }
+.alert-feed { max-height: 150px; overflow-y: auto; font-size: 0.9rem; }
+.alert-item { padding: 5px 0; border-bottom: 1px dashed var(--glass-border); }
+.alert-item.critical { color: #ff5f56; font-weight: bold; }
+.alert-item.warning { color: #ffaa00; }
+.alert-item.info { color: #00c6ff; }
+
+/* --- ВАУ 15: Пайка Оптики --- */
+.fiber-splicing-viz { display: flex; flex-direction: column; align-items: center; min-height: 400px; justify-content: center; border-radius: 12px; padding: 2rem; }
+.fiber-ends { display: flex; align-items: center; margin-bottom: 2rem; }
+.fiber-cable { width: 150px; height: 20px; background: linear-gradient(90deg, #555, #aaa, #555); border-radius: 10px; position: relative; }
+.fiber-cable::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 4px; background: radial-gradient(circle, #fff, #00c6ff); } /* Core */
+.fiber-left { margin-right: 50px; animation: move-fiber-left 1.5s ease-out forwards; }
+.fiber-right { margin-left: 50px; animation: move-fiber-right 1.5s ease-out forwards; }
+@keyframes move-fiber-left { 0% { transform: translateX(-30px); } 100% { transform: translateX(0); } }
+@keyframes move-fiber-right { 0% { transform: translateX(30px); } 100% { transform: translateX(0); } }
+.splice-area { position: relative; width: 50px; height: 50px; }
+.splice-arc { position: absolute; top: -10px; left: 15px; width: 20px; height: 70px; background: linear-gradient(#fff, #00c6ff, #fff); border-radius: 50%; opacity: 0; box-shadow: 0 0 15px #00c6ff; animation: arc-weld 3s ease-in-out infinite; animation-delay: 1.5s; /* Start after fibers meet */ }
+@keyframes arc-weld { 0%, 100% { opacity: 0; transform: scaleY(0); } 10%, 90% { opacity: 1; transform: scaleY(1); } }
+.splice-status { text-align: center; margin-top: 2rem; }
+.signal-meter { width: 200px; height: 20px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid var(--glass-border); margin: 0 auto 1rem; overflow: hidden; }
+.signal-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #ff5f56 0%, #ffaa00 50%, #00ff00 100%); transition: width 2s ease-out; transition-delay: 2.5s; /* Start after arc starts */ }
+.splice-status-text { font-family: var(--font-heading); font-size: 1.5rem; color: #aaa; transition: color 1s ease-out; transition-delay: 4s; } /* After signal bar fills */
+.splice-status-text.connected { color: #00ff00; }
+
+/* ---
+=================================================
+    "ВАУ" 11 (V5): СБОРКА ПК - ИНТЕРАКТИВНЫЙ КОРПУС
+=================================================
+--- */
+
+.service-hero-pc-poweron { padding: 6rem 0; background-color: #05080e; border-bottom: 1px solid var(--glass-border); }
+
+.pc-poweron-viz {
+    position: relative;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Hide overflow for effect */
+    perspective: 1500px;
+    background: radial-gradient(circle at center, rgba(0, 74, 153, 0.1), transparent 70%);
+}
+
+/* --- Псевдо-3D Системный блок --- */
+.pc-case-wrapper {
+    position: relative; width: 280px; height: 400px; /* Bigger case */
+    margin-left: 60px; transform-style: preserve-3d;
+    transform: rotateY(-30deg) rotateX(15deg);
+}
+.pc-case { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.case-panel { position: absolute; background-color: rgba(10, 15, 25, 0.85); border: 1px solid rgba(100, 150, 200, 0.2); box-shadow: inset 0 0 15px rgba(0,0,0,0.6); }
+.case-panel.front {
+    width: 280px; height: 400px; transform: translateZ(100px); /* Deeper case */
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px; /* Grid pattern */
+    display: flex; /* For button positioning */
+    align-items: flex-start; /* Button at top */
+    justify-content: flex-end; /* Button at right */
+    padding: 15px;
+}
+.case-panel.side {
+    width: 200px; height: 400px; transform: rotateY(90deg) translateZ(180px); /* Adjusted for depth/width */
+    /* Glass Effect (when ON) */
+    background-color: rgba(5, 10, 20, 0.6);
+    transition: background-color 0.5s ease;
+}
+.pc-poweron-viz.system-on .case-panel.side.glass-side {
+    background-color: rgba(25, 35, 50, 0.3); /* More transparent */
+    backdrop-filter: blur(3px);
+}
+
+.case-panel.top { width: 280px; height: 200px; transform: rotateX(90deg) translateZ(100px); background-color: rgba(20, 30, 50, 0.9); }
+
+/* --- Кнопка на корпусе --- */
+.power-button-case {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(#555, #222); border: 1px solid #777;
+    color: #aaa; font-size: 1.2rem;
+    cursor: pointer; position: relative; /* Use relative to front panel */
+    z-index: 5;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.power-button-case:hover { background: linear-gradient(#777, #444); color: #fff; }
+.power-button-case:active { transform: scale(0.9); box-shadow: inset 0 0 5px rgba(0,0,0,0.8); }
+.pc-poweron-viz.system-on .power-button-case {
+    background: linear-gradient(#00c6ff, var(--bs-primary));
+    color: #fff;
+    box-shadow: 0 0 15px #00c6ff, 0 0 25px #00c6ff;
+}
+
+/* --- Внутренние компоненты --- */
+.motherboard {
+    position: absolute; width: 250px; height: 370px; /* Fill more space */
+    background-color: #001f3f; /* Darker blue */ top: 15px; left: 15px;
+    transform: translateZ(5px); box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    background-image:
+        linear-gradient(45deg, rgba(0, 198, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 198, 255, 0.05) 75%),
+        linear-gradient(-45deg, rgba(0, 198, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 198, 255, 0.05) 75%);
+    background-size: 8px 8px; /* Denser pattern */
+}
+.cpu-cooler {
+    position: absolute; top: 80px; left: 100px; /* Adjusted position */
+    width: 70px; height: 90px; /* Taller tower */
+    transform: translateZ(15px); transform-style: preserve-3d;
+}
+.cooler-fins { width: 100%; height: 100%; background: linear-gradient(90deg, #999, #555, #999); /* Metallic fins */ transform: rotateY(0deg); border: 1px solid #444; background-size: 10px 100%; /* Vertical lines */ }
+.cooler-fan { position: absolute; top: 10px; left: 10px; width: 50px; height: 50px; background: rgba(10,10,10,0.9); border-radius: 50%; border: 1px solid #333; transform: translateZ(10px); display: flex; justify-content: center; align-items: center; }
+.fan-blade { position: absolute; width: 6px; height: 18px; background: #bbb; border-radius: 2px; transform-origin: 50% 100%; }
+.fan-blade:nth-child(1) { transform: rotate(0deg) translateY(-8px); }
+.fan-blade:nth-child(2) { transform: rotate(120deg) translateY(-8px); }
+.fan-blade:nth-child(3) { transform: rotate(240deg) translateY(-8px); }
+@keyframes spin-fan { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.pc-poweron-viz.system-on .cooler-fan { animation: spin-fan 0.8s linear infinite; } /* Faster fan */
+
+.gpu-card { position: absolute; bottom: 70px; left: 40px; width: 180px; height: 50px; background: linear-gradient(#555, #222); border-radius: 5px; transform: translateZ(10px) rotateX(-5deg); border: 1px solid #666; display: flex; align-items: center; padding: 0 15px; justify-content: flex-start; }
+.gpu-fan { width: 35px; height: 35px; background: #333; border-radius: 50%; margin-right: 15px; border: 1px solid #555; }
+.pc-poweron-viz.system-on .gpu-fan { animation: spin-fan 1.2s linear infinite; }
+
+.ram-stick { position: absolute; left: 190px; width: 15px; height: 60px; background: linear-gradient(#004d00, #009900); border: 1px solid #00ff00; transform: translateZ(8px) rotateX(-5deg); border-radius: 2px; opacity: 0.5; transition: opacity 0.5s, box-shadow 0.5s; }
+.stick1 { top: 70px; }
+.stick2 { top: 140px; }
+.pc-poweron-viz.system-on .ram-stick { opacity: 1; box-shadow: 0 0 10px #00ff00; } /* Light up RAM */
+
+
+/* Внутренняя подсветка (RGB) */
+.internal-glow { position: absolute; inset: 0; border-radius: 5px; opacity: 0; transition: opacity 0.5s ease-out; animation: rgb-glow-case 5s linear infinite; box-shadow: inset 0 0 30px rgba(0,0,0,0.8); }
+@keyframes rgb-glow-case { 0% { box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 0 20px #ff00ff, 0 0 35px #ff00ff; } 33% { box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 0 20px #00ffea, 0 0 35px #00ffea; } 66% { box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 0 20px #ffee00, 0 0 35px #ffee00; } 100% { box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 0 20px #ff00ff, 0 0 35px #ff00ff; } }
+.pc-poweron-viz.system-on .internal-glow { opacity: 0.7; }
+
+/* --- Псевдо-3D Монитор --- */
+.monitor-wrapper { position: relative; width: 400px; height: 280px; margin-right: 100px; transform: rotateY(25deg) rotateX(10deg) translateZ(-50px); }
+.monitor-stand { position: absolute; bottom: -30px; left: 50%; width: 120px; height: 30px; background: linear-gradient(#555, #222); transform: translateX(-50%) translateZ(-20px); border-radius: 3px 3px 0 0; }
+.monitor-screen { width: 100%; height: 100%; background: #050505; border: 15px solid #1a1a1a; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; transition: background-color 0.3s ease-out, box-shadow 0.3s ease-out; position: relative; overflow: hidden; }
+.pc-poweron-viz.system-on .monitor-screen { background: #0a101a; box-shadow: 0 0 30px rgba(0, 123, 255, 0.5); }
+
+/* Экран Загрузки */
+.boot-screen-content { text-align: center; opacity: 0; transition: opacity 0.5s ease-out; transition-delay: 0.1s; } /* Быстрее появляется */
+.pc-poweron-viz.system-on .boot-screen-content { opacity: 1; }
+.boot-progress-bar { width: 200px; height: 10px; background: rgba(0, 123, 255, 0.1); border-radius: 5px; margin: 1rem auto 0.5rem; overflow: hidden; border: 1px solid rgba(0, 123, 255, 0.3); }
+.boot-progress-fill { width: 0%; height: 100%; background: var(--bs-primary); box-shadow: 0 0 10px var(--bs-primary); transition: width 1s ease-out; transition-delay: 0.3s; } /* Быстрее */
+.pc-poweron-viz.system-on .boot-progress-fill { width: 100%; }
+.boot-status-text { font-family: 'Courier New', monospace; font-size: 1rem; color: #aaa; text-transform: uppercase; }
+
+/* --- Индикатор статуса под визуализацией --- */
+.power-indicator {
+    position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+    font-family: var(--font-heading); font-size: 1rem; text-transform: uppercase;
+    background: rgba(0,0,0,0.7); padding: 5px 15px; border-radius: 5px; z-index: 20;
+    border: 1px solid var(--glass-border); transition: all 0.5s ease;
+}
+.pc-poweron-viz.system-on .power-indicator { color: #00ffea; border-color: #00ffea; box-shadow: 0 0 10px #00ffea; }
+.pc-poweron-viz.system-off .power-indicator { color: #ff5f56; border-color: #ff5f56; box-shadow: 0 0 10px #ff5f56; }

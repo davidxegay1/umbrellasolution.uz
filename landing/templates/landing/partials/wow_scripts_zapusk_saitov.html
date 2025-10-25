@@ -1,0 +1,24 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const pipeline = document.getElementById('deployPipeline');
+    const stages = ['Code', 'Build', 'Test', 'Deploy', 'Live'];
+    let currentStage = 0;
+
+    function activateStage(index) {
+        if (index >= stages.length) return;
+        if (index > 0) {
+            const prevStageEl = document.getElementById(`stage${stages[index-1]}`);
+             prevStageEl.classList.remove('active');
+             prevStageEl.classList.add('done');
+        }
+        const currentStageEl = document.getElementById(`stage${stages[index]}`);
+        currentStageEl.classList.add('active');
+        if (stages[index] === 'Deploy') {
+             const rocket = currentStageEl.querySelector('.fa-rocket');
+             if(rocket) rocket.classList.add('rocket-icon');
+        }
+        setTimeout(() => activateStage(index + 1), 2000);
+    }
+    activateStage(0);
+});
+</script>

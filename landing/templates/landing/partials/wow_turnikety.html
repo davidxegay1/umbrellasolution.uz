@@ -1,0 +1,23 @@
+<div class="service-hero-turnstile py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="turnstile-visualization glass-card p-5">
+            <div class="access-control-panel me-5">
+                <div class="card-reader mb-3"></div>
+                <div class="access-indicator" id="accessIndicator"></div>
+                <button class="btn btn-sm btn-outline-primary" id="swipeCardBtn">Симулировать Карту</button>
+            </div>
+            <div class="turnstile" id="turnstileUnit">
+                <div class="turnstile-rotor"></div>
+                <div class="turnstile-arm arm-1"></div>
+                <div class="turnstile-arm arm-2"></div>
+                <div class="turnstile-arm arm-3"></div>
+                <div class="turnstile-base"></div>
+            </div>
+            <div class="access-log ms-5 glass-card p-3" style="width: 200px;">
+                <h6 class="text-center text-primary">Журнал Доступа</h6>
+                <ul id="accessLogList" class="list-unstyled mb-0" style="max-height: 150px; overflow-y: auto; font-size: 0.8rem;"></ul>
+            </div>
+        </div>
+    </div>
+</div>

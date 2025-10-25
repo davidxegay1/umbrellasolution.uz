@@ -1,0 +1,11 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const assemblyArea = document.getElementById('pcAssemblyArea');
+    const startBtn = document.getElementById('startAssemblyBtn');
+    startBtn.addEventListener('click', () => {
+        assemblyArea.classList.add('assembled');
+        startBtn.disabled = true;
+        startBtn.textContent = 'Сборка Завершена';
+    });
+});
+</script>

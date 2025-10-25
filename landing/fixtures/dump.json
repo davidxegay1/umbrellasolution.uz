@@ -71,7 +71,7 @@
     "fields": {
       "title": "Настройка сети и оборудования",
       "short_description": "Проектирование и настройка Wi-Fi, VPN и сетевой инфраструктуры.",
-      "detailed_description": "Конфигурация маршрутизаторов (MikroTik, Cisco), коммутаторов и бесшовных Wi-Fi сетей.",
+      "detailed_description": "Конфигурация маршрутизаторов MikroTik, коммутаторов и бесшовных Wi-Fi сетей.",
       "icon_class": "fa-solid fa-network-wired",
       "slug": "nastroika-seti"
     }
@@ -92,7 +92,7 @@
     "pk": 9,
     "fields": {
       "title": "Установка антивируса",
-      "short_description": "Корпоративная антивирусная защита (Kaspersky, Dr.Web).",
+      "short_description": "Корпоративная антивирусная защита",
       "detailed_description": "Развертывание серверной и пользовательской антивирусной защиты.",
       "icon_class": "fa-solid fa-shield-virus",
       "slug": "ustanovka-antivirusa"
@@ -135,9 +135,9 @@
     "model": "landing.service",
     "pk": 13,
     "fields": {
-      "title": "1С Бухгалтерия",
+      "title": "1C Бух и ERP",
       "short_description": "Внедрение, настройка и поддержка 1С.",
-      "detailed_description": "Установка, обновление и администрирование 1С:Бухгалтерия.",
+      "detailed_description": "Установка, обновление и администрирование 1С:Бухгалтерия и ERP",
       "icon_class": "fa-solid fa-file-invoice-dollar",
       "slug": "1s-buhgalteriya"
     }
@@ -146,9 +146,9 @@
     "model": "landing.service",
     "pk": 14,
     "fields": {
-      "title": "Мониторинг (Zabbix/Grafana)",
+      "title": "Мониторинг (Zabbix/Veeam ONE)",
       "short_description": "Настройка систем мониторинга серверов, сети и бекапов.",
-      "detailed_description": "Внедрение Zabbix/Grafana для проактивного мониторинга всей IT-инфраструктуры.",
+      "detailed_description": "Внедрение Zabbix/Veeam ONE для проактивного мониторинга всей IT-инфраструктуры.",
       "icon_class": "fa-solid fa-chart-line",
       "slug": "monitoring"
     }

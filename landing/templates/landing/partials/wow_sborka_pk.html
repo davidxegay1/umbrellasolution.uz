@@ -1,0 +1,52 @@
+<div class="service-hero-pc-poweron py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+
+        <div class="pc-poweron-viz glass-card" id="pcBuildArea">
+
+            <div class="monitor-wrapper">
+                <div class="monitor-stand"></div>
+                <div class="monitor-screen" id="monitorScreen">
+                    <div class="boot-screen-content">
+                        <div class="boot-progress-bar">
+                            <div class="boot-progress-fill"></div>
+                        </div>
+                        <div class="boot-status-text">SYSTEM BOOTING...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pc-case-wrapper">
+                <div class="pc-case" id="pcCase">
+                    <div class="case-panel front">
+                        <button class="power-button-case" id="powerButtonCase">
+                            <i class="fa-solid fa-power-off"></i>
+                        </button>
+                    </div>
+                    <div class="case-panel side glass-side"> <div class="motherboard">
+                            <div class="cpu-cooler">
+                                <div class="cooler-fins"></div>
+                                <div class="cooler-fan">
+                                    <div class="fan-blade"></div>
+                                    <div class="fan-blade"></div>
+                                    <div class="fan-blade"></div>
+                                </div>
+                            </div>
+                            <div class="gpu-card">
+                                <div class="gpu-fan"></div>
+                                <div class="gpu-fan"></div>
+                            </div>
+                            <div class="ram-stick stick1"></div>
+                            <div class="ram-stick stick2"></div>
+                        </div>
+                        <div class="internal-glow"></div>
+                    </div>
+                    <div class="case-panel top"></div>
+                </div>
+            </div>
+
+            <div class="power-indicator" id="powerIndicator">OFF</div>
+
+        </div>
+        </div>
+</div>

@@ -1,35 +1,121 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ service.title }} - Umbrella Corporation Support{% endblock %}
+{% block title %}{{ service.title }} - UMBRELLA IT SOLUTION{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-lg-9">
-            <h1 class="display-5 mb-3">
-                {% if service.icon_class %}
-                    <i class="{{ service.icon_class }} text-primary"></i>
-                {% endif %}
-                {{ service.title }}
-            </h1>
 
-            <hr class="my-4">
 
-            <div class="fs-5">
-                {{ service.detailed_description|linebreaksbr|safe }}
-            </div>
-        </div>
-
-        <div class="col-lg-3">
-            <div class="card shadow-sm">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Нужна эта услуга?</h5>
-                    <p class="card-text">Свяжитесь с нами для бесплатной консультации.</p>
-                    <a href="#contact" class="btn btn-primary w-100">Обсудить проект</a>
-                </div>
+{% if service.slug == "puskonaladka-serverov" %}
+    {% include 'landing/partials/wow_puskonaladka.html' %}
+{% elif service.slug == "obsluzhivanie-serverov" %}
+    {% include 'landing/partials/wow_obsluzhivanie.html' %}
+{% elif service.slug == "ustanovka-hranilischa" %}
+    {% include 'landing/partials/wow_hranilische.html' %}
+{% elif service.slug == "nastroika-bekapirovaniya" %}
+    {% include 'landing/partials/wow_bekapirovanie.html' %}
+{% elif service.slug == "puskovaladka-videonabludeniya" %}
+    {% include 'landing/partials/wow_videonabludenie.html' %}
+{% elif service.slug == "ustanovka-turniketov" %}
+    {% include 'landing/partials/wow_turnikety.html' %}
+{% elif service.slug == "nastroika-seti" %}
+    {% include 'landing/partials/wow_set.html' %}
+{% elif service.slug == "obsluzhivanie-pk" %}
+    {% include 'landing/partials/wow_obsluzhivanie_pk.html' %}
+{% elif service.slug == "ustanovka-antivirusa" %}
+    {% include 'landing/partials/wow_antivirus.html' %}
+{% elif service.slug == "obsluzhivanie-printerov" %}
+    {% include 'landing/partials/wow_printery.html' %}
+{% elif service.slug == "sborka-pk" %}
+    {% include 'landing/partials/wow_sborka_pk.html' %}
+{% elif service.slug == "zapusk-saitov" %}
+    {% include 'landing/partials/wow_zapusk_saitov.html' %}
+{% elif service.slug == "1s-buhgalteriya" %}
+    {% include 'landing/partials/wow_1c.html' %}
+{% elif service.slug == "monitoring" %}
+    {% include 'landing/partials/wow_monitoring.html' %}
+{% elif service.slug == "paika-volokna" %}
+    {% include 'landing/partials/wow_paika_volokna.html' %}
+{% else %}
+    {% comment %} СТАНДАРТНАЯ ВЕРСИЯ (Заголовок) {% endcomment %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <h1 class="display-4 fw-bold mb-4">
+                    {% if service.icon_class %}
+                        <i class="{{ service.icon_class }} text-primary"></i>
+                    {% endif %}
+                    {{ service.title }}
+                </h1>
             </div>
         </div>
     </div>
+{% endif %}
+
+{% comment %} ================================================= ОБЩЕЕ ОПИСАНИЕ (Для всех) ================================================= {% endcomment %}
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="fs-5 service-content-text">
+                {% comment %} ↓↓↓ БЫЛО: {{ service.detailed_description|linebreaksbr|safe }} ↓↓↓ {% endcomment %}
+                {{ service.detailed_description|safe }}
+            </div>
+        </div>
+
+
+        {% comment %} Показываем боковую панель, если это НЕ "вау"-страницы {% endcomment %}
+        {% if service.slug != "puskonaladka-serverov" and service.slug != "obsluzhivanie-serverov" and service.slug != "ustanovka-hranilischa" and service.slug != "nastroika-bekapirovaniya" and service.slug != "puskovaladka-videonabludeniya" and service.slug != "ustanovka-turniketov" and service.slug != "nastroika-seti" and service.slug != "obsluzhivanie-pk" and service.slug != "ustanovka-antivirusa" and service.slug != "obsluzhivanie-printerov" and service.slug != "sborka-pk" and service.slug != "zapusk-saitov" and service.slug != "1s-buhgalteriya" and service.slug != "monitoring" and service.slug != "paika-volokna" %}
+        <div class="col-lg-3">
+            <div class="card glass-card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Нужна эта услуга?</h5>
+                    <p class="card-text">Свяжитесь с нами для бесплатной консультации.</p>
+                    <a href="{% url 'index' %}#contact" class="btn btn-primary-gradient w-100">Обсудить проект</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
 </div>
+{% endblock %}
+
+
+{% block extra_scripts %}
+{% if service.slug == "puskonaladka-serverov" or service.slug == "obsluzhivanie-serverov" or service.slug == "ustanovka-hranilischa" %}
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+{% endif %}
+
+
+{% if service.slug == "puskonaladka-serverov" %}
+    {% include 'landing/partials/wow_scripts_puskonaladka.html' %}
+{% elif service.slug == "obsluzhivanie-serverov" %}
+    {% include 'landing/partials/wow_scripts_obsluzhivanie.html' %}
+{% elif service.slug == "ustanovka-hranilischa" %}
+    {% include 'landing/partials/wow_scripts_hranilische.html' %}
+{% elif service.slug == "nastroika-bekapirovaniya" %}
+    {% include 'landing/partials/wow_scripts_bekapirovanie.html' %}
+{% elif service.slug == "puskovaladka-videonabludeniya" %}
+    {% include 'landing/partials/wow_scripts_videonabludenie.html' %}
+{% elif service.slug == "ustanovka-turniketov" %}
+    {% include 'landing/partials/wow_scripts_turnikety.html' %}
+{% elif service.slug == "nastroika-seti" %}
+    {% include 'landing/partials/wow_scripts_set.html' %}
+{% elif service.slug == "obsluzhivanie-pk" %}
+    {% include 'landing/partials/wow_scripts_obsluzhivanie_pk.html' %}
+{% elif service.slug == "ustanovka-antivirusa" %}
+    {% include 'landing/partials/wow_scripts_antivirus.html' %}
+{% elif service.slug == "obsluzhivanie-printerov" %}
+    {% include 'landing/partials/wow_scripts_printery.html' %}
+{% elif service.slug == "sborka-pk" %}
+    {% include 'landing/partials/wow_scripts_sborka_pk.html' %}
+{% elif service.slug == "zapusk-saitov" %}
+    {% include 'landing/partials/wow_scripts_zapusk_saitov.html' %}
+{% elif service.slug == "1s-buhgalteriya" %}
+    {% include 'landing/partials/wow_scripts_1c.html' %}
+{% elif service.slug == "monitoring" %}
+    {% include 'landing/partials/wow_scripts_monitoring.html' %}
+{% elif service.slug == "paika-volokna" %}
+    {% include 'landing/partials/wow_scripts_paika_volokna.html' %}
+{% endif %}
+
 {% endblock %}

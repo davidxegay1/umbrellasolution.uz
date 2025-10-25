@@ -1,0 +1,42 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const topology = document.querySelector('.network-topology');
+    const router = topology.querySelector('.router');
+    const nodes = topology.querySelectorAll('.network-node:not(.router)');
+    const lines = topology.querySelectorAll('.network-line');
+
+    function connectNodes(lineId, node1, node2) {
+        const line = document.getElementById(lineId);
+        if (!line || !node1 || !node2) return;
+
+        const rect1 = node1.getBoundingClientRect();
+        const rect2 = node2.getBoundingClientRect();
+        const topologyRect = topology.getBoundingClientRect();
+
+        const x1 = rect1.left + rect1.width / 2 - topologyRect.left;
+        const y1 = rect1.top + rect1.height / 2 - topologyRect.top;
+        const x2 = rect2.left + rect2.width / 2 - topologyRect.left;
+        const y2 = rect2.top + rect2.height / 2 - topologyRect.top;
+
+        const length = Math.sqrt(((x2 - x1) ** 2) + ((y2 - y1) ** 2));
+        const angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+
+        line.style.width = `${length}px`;
+        line.style.left = `${x1}px`;
+        line.style.top = `${y1}px`;
+        line.style.transform = `rotate(${angle}deg)`;
+    }
+
+    connectNodes('line-server', router, topology.querySelector('.server-net'));
+    connectNodes('line-pc', router, topology.querySelector('.pc-net'));
+    connectNodes('line-wifi', router, topology.querySelector('.wifi-net'));
+    connectNodes('line-firewall', router, topology.querySelector('.firewall-net'));
+
+    window.addEventListener('resize', () => {
+        connectNodes('line-server', router, topology.querySelector('.server-net'));
+        connectNodes('line-pc', router, topology.querySelector('.pc-net'));
+        connectNodes('line-wifi', router, topology.querySelector('.wifi-net'));
+        connectNodes('line-firewall', router, topology.querySelector('.firewall-net'));
+    });
+});
+</script>

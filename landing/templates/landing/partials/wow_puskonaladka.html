@@ -1,0 +1,54 @@
+<div class="service-hero-animation py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="console-box glass-card mb-4">
+                    <div class="console-header">
+                        <span class="console-light red"></span>
+                        <span class="console-light amber"></span>
+                        <span class="console-light green"></span>
+                        <span class="console-title">root@umbrella-server: /var/log/system.log</span>
+                    </div>
+                    <pre class="console-body"><span id="server-log"></span></pre>
+                </div>
+                <div class="detailed-description glass-card p-4">
+                    <h3 class="fw-bold mb-3">Что входит в пусконаладку:</h3>
+                    <ul class="list-unstyled tech-list">
+                        <li><i class="fa-solid fa-check-circle text-primary me-2"></i>Установка и конфигурация системы виртуализации VMware ESXi.</li>
+                        <li><i class="fa-solid fa-check-circle text-primary me-2"></i>Развертывание Windows Server или Linux (в зависимости от задачи)..</li>
+                        <li><i class="fa-solid fa-check-circle text-primary me-2"></i>Настройка разделов, RAID, системных параметров и драйверов оборудования.</li>
+                        <li><i class="fa-solid fa-check-circle text-primary me-2"></i>Настройка IP-адресов, шлюзов, DNS и VLAN.</li>
+                        <li><i class="fa-solid fa-check-circle text-primary me-2"></i>Настройка брандмауэра, политик безопасности и прав доступа.</li>
+                        <li><i class="fa-solid fa-check-circle text-primary me-2"></i>Включение и настройка служб удаленного администрирования (RDP/SSH).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="server-diagram glass-card p-4">
+                    <div class="diagram-center">
+                        <div class="server-rack-diagram">
+                            <div class="server-unit-diagram">
+                                <i class="fa-solid fa-server server-icon"></i>
+                                <div class="server-label-diagram">Central Server</div>
+                                <div class="server-lights-diagram">
+                                    <span class="led-green-diagram"></span>
+                                    <span class="led-green-diagram blink"></span>
+                                    <span class="led-amber-diagram blink-fast"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="diagram-node db"><i class="fa-solid fa-database node-icon"></i><div class="node-label">Database</div></div>
+                    <div class="diagram-node storage"><i class="fa-solid fa-hdd node-icon"></i><div class="node-label">Storage</div></div>
+                    <div class="diagram-node network"><i class="fa-solid fa-network-wired node-icon"></i><div class="node-label">Network</div></div>
+                    <div class="diagram-node security"><i class="fa-solid fa-shield-alt node-icon"></i><div class="node-label">Security</div></div>
+                    <div class="connection conn-db"></div>
+                    <div class="connection conn-storage"></div>
+                    <div class="connection conn-network"></div>
+                    <div class="connection conn-security"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

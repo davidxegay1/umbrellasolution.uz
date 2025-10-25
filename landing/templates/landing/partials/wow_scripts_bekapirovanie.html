@@ -1,0 +1,21 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const logList = document.getElementById('backup-log-list');
+        let backupId = 1;
+
+        function addLogEntry() {
+            if (!logList) return;
+            const newEntry = document.createElement('li');
+            const date = new Date();
+            const time = date.toTimeString().split(' ')[0];
+            newEntry.innerHTML = `[${time}] Backup ${String(backupId).padStart(3, '0')}... <span class="text-success">[VERIFIED]</span>`;
+            logList.prepend(newEntry);
+            if (logList.children.length > 5) {
+                logList.removeChild(logList.lastChild);
+            }
+            backupId++;
+        }
+        setInterval(addLogEntry, 4000); // Должно совпадать с CSS-анимацией
+        addLogEntry();
+    });
+</script>

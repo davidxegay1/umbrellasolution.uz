@@ -1,0 +1,25 @@
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var options = {
+            strings: [
+                '$ detecting storage devices...^1000',
+                '$ found 4 new devices: /dev/sda, /dev/sdb, /dev/sdc, /dev/sdd^500',
+                '$ checking disk health (SMART)... [ALL: OK]^1000',
+                '$ formatting disks with XFS filesystem...^1500',
+                '$ /dev/sda: [FORMATTED]^300',
+                '$ /dev/sdb: [FORMATTED]^300',
+                '$ /dev/sdc: [FORMATTED]^300',
+                '$ /dev/sdd: [FORMATTED]^300',
+                '$ creating RAID 5 array (md0) across 4 devices...^1500',
+                '$ building array... [STATUS: <span style="color: #00ff00;">HEALTHY</span>]^1000',
+                '$ creating logical volume /dev/vg_storage/lv_data... [OK]^500',
+                '$ mounting /dev/vg_storage/lv_data to /mnt/storage... [MOUNTED]^1000',
+                'STORAGE ARRAY STATUS: <span style="color: #00ff00;">ONLINE</span>^500',
+                'Waiting for data transfer... '
+            ],
+            typeSpeed: 40, loop: false, showCursor: true, cursorChar: '█',
+        };
+        var typed = new Typed('#storage-log', options);
+    });
+</script>

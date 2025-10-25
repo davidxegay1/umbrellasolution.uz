@@ -1,0 +1,48 @@
+<div class="service-hero-monitoring py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="monitoring-dashboard glass-card p-4">
+                    <h3 class="fw-bold text-center mb-4">LIVE MONITORING DASHBOARD</h3>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="chart-box">
+                                <div class="chart-title">CPU LOAD</div>
+                                <div class="chart-graph"><div class="graph-line-cpu"></div></div>
+                                <div class="chart-value">35%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-box">
+                                <div class="chart-title">NETWORK TRAFFIC</div>
+                                <div class="chart-graph"><div class="graph-line-net"></div></div>
+                                <div class="chart-value">1.2 Gbps</div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Service Status</h4>
+                    <div class="service-status-grid">
+                        <div class="status-item"><span class="status-light-text">Firewall</span><span class="status-value ok"><i class="fa-solid fa-circle me-2"></i>OK</span></div>
+                        <div class="status-item"><span class="status-light-text">Database</span><span class="status-value ok"><i class="fa-solid fa-circle me-2"></i>OK</span></div>
+                        <div class="status-item"><span class="status-light-text">Web Server</span><span class="status-value ok"><i class="fa-solid fa-circle me-2"></i>OK</span></div>
+                        <div class="status-item"><span class="status-light-text">Disk Space</span><span class="status-value warn"><i class="fa-solid fa-circle me-2"></i>WARN</span></div>
+                        <div class="status-item"><span class="status-light-text">Backups</span><span class="status-value ok"><i class="fa-solid fa-circle me-2"></i>OK</span></div>
+                        <div class="status-item"><span class="status-light-text">Uptime</span><span class="status-value ok"><i class="fa-solid fa-circle me-2"></i>99.9%</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="console-box console-box-blue glass-card">
+                    <div class="console-header">
+                        <span class="console-light red"></span>
+                        <span class="console-light amber"></span>
+                        <span class="console-light green"></span>
+                        <span class="console-title">audit@umbrella-ops: /var/log/audit.log</span>
+                    </div>
+                    <pre class="console-body"><span id="maintenance-log"></span></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

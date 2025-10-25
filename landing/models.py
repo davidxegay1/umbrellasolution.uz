@@ -1,12 +1,16 @@
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
+from ckeditor.fields import RichTextField  # <-- 1. ДОБАВЬТЕ ЭТОТ ИМПОРТ
+
 
 class Service(models.Model):
     title = models.CharField(max_length=200, verbose_name="Название услуги")
     short_description = models.TextField(verbose_name="Краткое описание (для карточки)", blank=True)
-    detailed_description = models.TextField(verbose_name="Полное описание (для страницы услуги)", blank=True)
-    icon_class = models.CharField(max_length=50, blank=True, verbose_name="Класс иконки") 
+
+    detailed_description = RichTextField(verbose_name="Полное описание (для страницы услуги)", blank=True)
+
+    icon_class = models.CharField(max_length=50, blank=True, verbose_name="Класс иконки")
     slug = models.SlugField(max_length=200, unique=True, blank=True, verbose_name="URL (слаг)")
 
     def __str__(self):
@@ -25,6 +29,8 @@ class Service(models.Model):
         verbose_name_plural = "Услуги"
         ordering = ['id']
 
+
+# ... (Модель Testimonial остается без изменений) ...
 class Testimonial(models.Model):
     client_name = models.CharField(max_length=100, verbose_name="Имя клиента")
     company_name = models.CharField(max_length=100, blank=True, verbose_name="Название компании")

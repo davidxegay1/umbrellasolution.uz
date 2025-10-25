@@ -1,0 +1,27 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const inkK = document.getElementById('inkK');
+    const inkC = document.getElementById('inkC');
+    const inkM = document.getElementById('inkM');
+    const inkY = document.getElementById('inkY');
+    const statusDisplay = document.getElementById('printerStatus');
+    let isPrinting = false;
+
+    function simulatePrintJob() {
+        if (isPrinting) return;
+        isPrinting = true;
+        statusDisplay.textContent = 'ПЕЧАТЬ...';
+        statusDisplay.style.color = '#ffaa00';
+        inkK.style.width = `${Math.max(0, parseFloat(inkK.style.width) - 5)}%`;
+        inkC.style.width = `${Math.max(0, parseFloat(inkC.style.width) - Math.random()*5)}%`;
+        inkM.style.width = `${Math.max(0, parseFloat(inkM.style.width) - Math.random()*5)}%`;
+        inkY.style.width = `${Math.max(0, parseFloat(inkY.style.width) - Math.random()*5)}%`;
+        setTimeout(() => {
+            statusDisplay.textContent = 'ГОТОВ';
+            statusDisplay.style.color = '#00ff00';
+            isPrinting = false;
+        }, 3000);
+    }
+    setInterval(simulatePrintJob, 5000);
+});
+</script>

@@ -1,0 +1,28 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const alertFeed = document.getElementById('alertFeed');
+    const alerts = [
+        "[CRITICAL] Server NYC-DB-01 Unreachable",
+        "[WARNING] High latency detected: EU-West",
+        "[INFO] User logged in: admin",
+        "[WARNING] Disk space low on /dev/sdb1",
+        "[INFO] Backup completed successfully"
+    ];
+    let alertIndex = 0;
+
+    function addAlert() {
+        if (!alertFeed) return;
+        const alertMsg = alerts[alertIndex % alerts.length];
+        const entry = document.createElement('div');
+        entry.className = 'alert-item';
+        if (alertMsg.includes('CRITICAL')) entry.classList.add('critical');
+        else if (alertMsg.includes('WARNING')) entry.classList.add('warning');
+        else entry.classList.add('info');
+        entry.textContent = `[${new Date().toLocaleTimeString()}] ${alertMsg}`;
+        alertFeed.prepend(entry);
+        if (alertFeed.children.length > 5) alertFeed.removeChild(alertFeed.lastChild);
+        alertIndex++;
+    }
+    setInterval(addAlert, Math.random() * 2000 + 3000);
+});
+</script>

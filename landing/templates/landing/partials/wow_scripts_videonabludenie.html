@@ -1,0 +1,37 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const logList = document.getElementById('cctv-log-list');
+        const cam1 = document.getElementById('cam1');
+        let eventId = 1;
+
+        function addLogEntry(message, type = 'info') {
+            if (!logList) return;
+            const newEntry = document.createElement('li');
+            const date = new Date();
+            const time = date.toTimeString().split(' ')[0];
+            newEntry.className = `event-${type}`;
+            newEntry.innerHTML = `[${time}] ${message}`;
+            logList.prepend(newEntry);
+            if (logList.children.length > 7) {
+                logList.removeChild(logList.lastChild);
+            }
+        }
+
+        function simulateMotionEvent() {
+            if (!cam1) return;
+            cam1.classList.add('event-active');
+            addLogEntry(`[CAM-01] Обнаружено движение: Лобби`, 'alert');
+            eventId++;
+            setTimeout(() => {
+                cam1.classList.remove('event-active');
+                addLogEntry(`[CAM-01] Событие ${String(eventId-1).padStart(3, '0')} закрыто`, 'info');
+            }, 3000);
+        }
+
+        setInterval(simulateMotionEvent, 7000);
+        addLogEntry('[SYSTEM] NVR-01 Online', 'info');
+        addLogEntry('[CAM-01] Connection Established', 'info');
+        addLogEntry('[CAM-02] Connection Established', 'info');
+        addLogEntry('[CAM-03] Connection Established', 'info');
+    });
+</script>

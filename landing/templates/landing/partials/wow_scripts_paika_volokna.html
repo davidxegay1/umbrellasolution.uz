@@ -1,0 +1,11 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const signalBar = document.getElementById('signalBar');
+    const statusText = document.getElementById('spliceStatusText');
+    setTimeout(() => {
+        signalBar.style.width = '100%';
+        statusText.classList.add('connected');
+        statusText.textContent = 'Соединение установлено';
+    }, 1500); // Start slightly before arc animation ends
+});
+</script>

@@ -1,0 +1,35 @@
+<div class="service-hero-monitoring-adv py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="monitoring-advanced-dash">
+            <div class="dash-widget glass-card">
+                <div class="widget-title">CPU Utilization</div>
+                <div class="mini-chart"></div>
+                <div class="stat-value text-center mt-2">42%</div>
+            </div>
+             <div class="dash-widget glass-card">
+                <div class="widget-title">Memory Usage</div>
+                <div class="mini-chart" style="background: linear-gradient(to right, #ffaa00, #ffdd00);"></div>
+                 <div class="stat-value text-center mt-2">68%</div>
+            </div>
+             <div class="dash-widget glass-card">
+                <div class="widget-title">Network I/O</div>
+                <div class="mini-chart" style="background: linear-gradient(to right, #00ff00, #aaff00);"></div>
+                 <div class="stat-value text-center mt-2">550 Mbps</div>
+            </div>
+             <div class="dash-widget world-map-widget glass-card">
+                 <div class="widget-title">Global Ping Status</div>
+                 <div class="map-ping-dot dot-eu"></div>
+                 <div class="map-ping-dot dot-us"></div>
+                 <div class="map-ping-dot dot-asia"></div>
+            </div>
+             <div class="dash-widget glass-card" style="grid-column: span 1;">
+                 <div class="widget-title">Active Alerts</div>
+                 <div class="alert-feed" id="alertFeed">
+                     <div class="alert-item warning">[WARN] Disk space low on /dev/sdb1</div>
+                     <div class="alert-item info">[INFO] Backup completed successfully</div>
+                 </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="service-hero-deploy py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold hero-title text-center mb-5">{{ service.title }}</h1>
+        <div class="deployment-pipeline-viz glass-card" id="deployPipeline">
+            <div class="pipeline-stage" id="stageCode">
+                <i class="fa-solid fa-code stage-icon"></i>
+                <div class="stage-label">Code</div>
+            </div>
+            <i class="fa-solid fa-arrow-right pipeline-arrow"></i>
+            <div class="pipeline-stage" id="stageBuild">
+                <i class="fa-solid fa-cogs stage-icon"></i>
+                <div class="stage-label">Build</div>
+            </div>
+            <i class="fa-solid fa-arrow-right pipeline-arrow"></i>
+            <div class="pipeline-stage" id="stageTest">
+                <i class="fa-solid fa-check-circle stage-icon"></i>
+                <div class="stage-label">Test</div>
+            </div>
+            <i class="fa-solid fa-arrow-right pipeline-arrow"></i>
+            <div class="pipeline-stage" id="stageDeploy">
+                <i class="fa-solid fa-rocket stage-icon"></i>
+                <div class="stage-label">Deploy</div>
+            </div>
+            <i class="fa-solid fa-arrow-right pipeline-arrow"></i>
+            <div class="pipeline-stage" id="stageLive">
+                <i class="fa-solid fa-globe stage-icon"></i>
+                <div class="stage-label">Live</div>
+            </div>
+        </div>
+    </div>
+</div>
